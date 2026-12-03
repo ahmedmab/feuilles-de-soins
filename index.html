@@ -2962,7 +2962,9 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
     if (titre) {
       titre.textContent = relation === 'conjoint'
         ? 'Nom et prénom du conjoint / de la conjointe'
-        : "Nom et prénom de l'enfant";
+        : relation === 'enfant'
+          ? "Nom et prénom de l'enfant"
+          : 'Nom et prénom du bénéficiaire';
     }
   }
 
