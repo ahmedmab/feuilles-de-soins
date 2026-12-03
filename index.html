@@ -404,23 +404,13 @@
 
         <form id="form" class="grid" autocomplete="off" novalidate>
           <div id="f-nom">
-            <label class="lbl" for="nomFamille">Nom <span class="lbl-alt">FR</span></label>
-            <input type="text" id="nomFamille" placeholder="Ex. Bennani" spellcheck="false" autocomplete="family-name">
-          </div>
-
-          <div id="f-prenom">
-            <label class="lbl" for="prenom">Prénom <span class="lbl-alt">FR</span></label>
-            <input type="text" id="prenom" placeholder="Ex. Yassine" spellcheck="false" autocomplete="given-name">
+            <label class="lbl" for="nomPrenom">Nom et prénom <span class="lbl-alt">FR</span></label>
+            <input type="text" id="nomPrenom" placeholder="Ex. Bennani Yassine" spellcheck="false" autocomplete="name">
           </div>
 
           <div id="f-nomAr">
-            <label class="lbl" for="nomFamilleAr">الاسم العائلي <span class="lbl-alt lbl-alt-ar">AR</span></label>
-            <input type="text" id="nomFamilleAr" dir="rtl" lang="ar" placeholder="مثال: بناني" spellcheck="false">
-          </div>
-
-          <div id="f-prenomAr">
-            <label class="lbl" for="prenomAr">الاسم الشخصي <span class="lbl-alt lbl-alt-ar">AR</span></label>
-            <input type="text" id="prenomAr" dir="rtl" lang="ar" placeholder="مثال: ياسين" spellcheck="false">
+            <label class="lbl" for="nomPrenomAr">الاسم العائلي والشخصي <span class="lbl-alt lbl-alt-ar">AR</span></label>
+            <input type="text" id="nomPrenomAr" dir="rtl" lang="ar" placeholder="مثال: بناني ياسين" spellcheck="false">
           </div>
 
           <div id="f-affiliation">
@@ -448,20 +438,12 @@
             <p class="benef-title" id="benefTitle">Nom et prénom du bénéficiaire</p>
             <div class="benef-grid">
               <div>
-                <label class="lbl" for="benefNom">Nom <span class="lbl-alt">FR</span></label>
-                <input type="text" id="benefNom" placeholder="Ex. Bennani" spellcheck="false">
+                <label class="lbl" for="benefNom">Nom et prénom <span class="lbl-alt">FR</span></label>
+                <input type="text" id="benefNom" placeholder="Ex. Bennani Salma" spellcheck="false">
               </div>
               <div>
-                <label class="lbl" for="benefPrenom">Prénom <span class="lbl-alt">FR</span></label>
-                <input type="text" id="benefPrenom" placeholder="Ex. Salma" spellcheck="false">
-              </div>
-              <div>
-                <label class="lbl" for="benefNomAr">الاسم العائلي <span class="lbl-alt lbl-alt-ar">AR</span></label>
-                <input type="text" id="benefNomAr" dir="rtl" lang="ar" placeholder="مثال: بناني" spellcheck="false">
-              </div>
-              <div>
-                <label class="lbl" for="benefPrenomAr">الاسم الشخصي <span class="lbl-alt lbl-alt-ar">AR</span></label>
-                <input type="text" id="benefPrenomAr" dir="rtl" lang="ar" placeholder="مثال: سلمى" spellcheck="false">
+                <label class="lbl" for="benefNomAr">الاسم العائلي والشخصي <span class="lbl-alt lbl-alt-ar">AR</span></label>
+                <input type="text" id="benefNomAr" dir="rtl" lang="ar" placeholder="مثال: بناني سلمى" spellcheck="false">
               </div>
             </div>
           </div>
@@ -1594,7 +1576,7 @@
 <script>
 /* Genere depuis layout.json - ne pas editer. */
 globalThis.CNOPS_LAYOUT = {
-  "version": 7,
+  "version": 8,
   "shared": {
     "ink": [
       0.09,
@@ -1621,7 +1603,7 @@ globalThis.CNOPS_LAYOUT = {
       "lines": {
         "nom": {
           "baseline": 107.618,
-          "size": 7.293,
+          "size": 7.876,
           "ltr": {
             "x": 517.721,
             "maxWidth": 220.26
@@ -1633,7 +1615,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse1": {
           "baseline": 200.929,
-          "size": 7.293,
+          "size": 7.876,
           "ltr": {
             "x": 490.908,
             "maxWidth": 247.43
@@ -1645,7 +1627,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse2": {
           "baseline": 216.266,
-          "size": 7.293,
+          "size": 7.876,
           "ltr": {
             "x": 429.773,
             "maxWidth": 364.32
@@ -1657,7 +1639,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "beneficiaire": {
           "baseline": 292.8,
-          "size": 7.293,
+          "size": 7.876,
           "ltr": {
             "x": 548.0,
             "maxWidth": 194.0
@@ -1706,10 +1688,10 @@ globalThis.CNOPS_LAYOUT = {
         }
       },
       "sizes": {
-        "fontBase": 7.293,
-        "fontMin": 4.505,
-        "fontGridMin": 3.432,
-        "gap": 6.435
+        "fontBase": 7.876,
+        "fontMin": 4.865,
+        "fontGridMin": 3.707,
+        "gap": 6.95
       }
     },
     {
@@ -1726,7 +1708,7 @@ globalThis.CNOPS_LAYOUT = {
       "lines": {
         "nom": {
           "baseline": 108.209,
-          "size": 7.843,
+          "size": 8.47,
           "ltr": {
             "x": 528.54,
             "maxWidth": 238.31
@@ -1738,7 +1720,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse1": {
           "baseline": 201.171,
-          "size": 7.843,
+          "size": 8.47,
           "ltr": {
             "x": 499.706,
             "maxWidth": 264.122
@@ -1750,7 +1732,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse2": {
           "baseline": 217.779,
-          "size": 7.843,
+          "size": 8.47,
           "ltr": {
             "x": 433.964,
             "maxWidth": 388.685
@@ -1762,7 +1744,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "beneficiaire": {
           "baseline": 293.3,
-          "size": 7.843,
+          "size": 8.47,
           "ltr": {
             "x": 548.0,
             "maxWidth": 194.0
@@ -1811,10 +1793,10 @@ globalThis.CNOPS_LAYOUT = {
         }
       },
       "sizes": {
-        "fontBase": 7.843,
-        "fontMin": 4.844,
-        "fontGridMin": 3.691,
-        "gap": 6.92
+        "fontBase": 8.47,
+        "fontMin": 5.232,
+        "fontGridMin": 3.986,
+        "gap": 7.474
       }
     },
     {
@@ -1831,7 +1813,7 @@ globalThis.CNOPS_LAYOUT = {
       "lines": {
         "nom": {
           "baseline": 107.962,
-          "size": 7.767,
+          "size": 8.388,
           "ltr": {
             "x": 527.911,
             "maxWidth": 236.01
@@ -1843,7 +1825,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse1": {
           "baseline": 200.823,
-          "size": 7.767,
+          "size": 8.388,
           "ltr": {
             "x": 499.356,
             "maxWidth": 261.566
@@ -1855,7 +1837,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse2": {
           "baseline": 217.271,
-          "size": 7.767,
+          "size": 8.388,
           "ltr": {
             "x": 434.25,
             "maxWidth": 384.925
@@ -1867,7 +1849,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "beneficiaire": {
           "baseline": 292.8,
-          "size": 7.767,
+          "size": 8.388,
           "ltr": {
             "x": 548.0,
             "maxWidth": 194.0
@@ -1916,10 +1898,10 @@ globalThis.CNOPS_LAYOUT = {
         }
       },
       "sizes": {
-        "fontBase": 7.767,
-        "fontMin": 4.797,
-        "fontGridMin": 3.655,
-        "gap": 6.853
+        "fontBase": 8.388,
+        "fontMin": 5.181,
+        "fontGridMin": 3.947,
+        "gap": 7.401
       }
     },
     {
@@ -1936,7 +1918,7 @@ globalThis.CNOPS_LAYOUT = {
       "lines": {
         "nom": {
           "baseline": 113.476,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 558.12,
             "maxWidth": 225.94
@@ -1948,7 +1930,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse1": {
           "baseline": 206.631,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 472.648,
             "maxWidth": 337.72
@@ -1960,7 +1942,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse2": {
           "baseline": 213.353,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 472.648,
             "maxWidth": 337.72
@@ -1972,7 +1954,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "beneficiaire": {
           "baseline": 298.3,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 565.0,
             "maxWidth": 187.0
@@ -2014,10 +1996,10 @@ globalThis.CNOPS_LAYOUT = {
         }
       },
       "sizes": {
-        "fontBase": 6.53,
-        "fontMin": 4.034,
-        "fontGridMin": 3.073,
-        "gap": 5.762
+        "fontBase": 7.052,
+        "fontMin": 4.357,
+        "fontGridMin": 3.319,
+        "gap": 6.223
       }
     },
     {
@@ -2034,7 +2016,7 @@ globalThis.CNOPS_LAYOUT = {
       "lines": {
         "nom": {
           "baseline": 86.682,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 558.005,
             "maxWidth": 228.77
@@ -2046,7 +2028,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse1": {
           "baseline": 160.149,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 487.899,
             "maxWidth": 314.998
@@ -2058,7 +2040,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "adresse2": {
           "baseline": 166.872,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 487.899,
             "maxWidth": 314.998
@@ -2070,7 +2052,7 @@ globalThis.CNOPS_LAYOUT = {
         },
         "beneficiaire": {
           "baseline": 244.3,
-          "size": 6.53,
+          "size": 7.052,
           "ltr": {
             "x": 565.0,
             "maxWidth": 187.0
@@ -2118,10 +2100,10 @@ globalThis.CNOPS_LAYOUT = {
         }
       },
       "sizes": {
-        "fontBase": 6.53,
-        "fontMin": 4.034,
-        "fontGridMin": 3.073,
-        "gap": 5.762
+        "fontBase": 7.052,
+        "fontMin": 4.357,
+        "fontGridMin": 3.319,
+        "gap": 6.223
       }
     }
   ],
@@ -2384,8 +2366,10 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
     var circles = D.circles || {};
 
     /* --- Nom et prénom : FR à gauche, AR à droite sur la même ligne --- */
-    var nomFr = clean(d.nomPrenom);
-    var nomAr = clean(d.nomPrenomAr);
+    var nomFr = clean(d.nomPrenom) ||
+      [clean(d.nomFamille), clean(d.prenom)].filter(Boolean).join(' ');
+    var nomAr = clean(d.nomPrenomAr) ||
+      [clean(d.nomFamilleAr), clean(d.prenomAr)].filter(Boolean).join(' ');
     if (lines.nom && (nomFr || nomAr)) {
       var ln = lines.nom;
       var totalW = ln.rtl.right - ln.ltr.x;
@@ -2474,7 +2458,7 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
       var gridWidth = g.right - g.left;
       var maxSize = function (n) {
         var slot = gridWidth / n;
-        return Math.min(fontBase, slot * 0.68, (g.bottom - g.top - 0.45) * 0.92);
+        return Math.min(fontBase, slot * 0.66, (g.bottom - g.top - 1.2) * 0.86);
       };
       var n = Math.max(g.cells, txt.length);
       var size = maxSize(n);
@@ -2491,7 +2475,8 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
         });
       }
       var slotW = gridWidth / n;
-      var baseline = g.bottom - 0.35;
+      // marge sous les chiffres : ils ne touchent pas le bord bas de la case
+      var baseline = g.bottom - 1.2;
       var stdFont = fontOf(fonts, 'std');
       for (var i = 0; i < txt.length; i++) {
         var ch = txt.charAt(i);
@@ -2619,9 +2604,9 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
 
   function $(id) { return document.getElementById(id); }
 
-  var FIELDS = ['nomFamille', 'prenom', 'nomFamilleAr', 'prenomAr',
+  var FIELDS = ['nomPrenom', 'nomPrenomAr',
     'affiliation', 'immatriculation', 'cin', 'adresse', 'adresseAr',
-    'benefNom', 'benefPrenom', 'benefNomAr', 'benefPrenomAr'];
+    'benefNom', 'benefNomAr'];
   var el = {};
   FIELDS.forEach(function (k) { el[k] = $(k); });
 
@@ -2875,8 +2860,23 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
     try { st = JSON.parse(raw); } catch (e) { return; }
     if (!st || typeof st !== 'object') return;
     var data = st.data || {};
+    // migration depuis la version ou nom/prénom étaient séparés
+    if (!data.nomPrenom) {
+      var ancien = [data.nomFamille, data.prenom].filter(Boolean).join(' ').trim();
+      if (ancien) data.nomPrenom = ancien;
+    }
+    if (!data.nomPrenomAr) {
+      var ancienAr = [data.nomFamilleAr, data.prenomAr].filter(Boolean).join(' ').trim();
+      if (ancienAr) data.nomPrenomAr = ancienAr;
+    }
+    if (!data.benefNom && (data.benefPrenom || '').trim()) {
+      data.benefNom = [data.benefNom, data.benefPrenom].filter(Boolean).join(' ').trim();
+    }
+    if (!data.benefNomAr && (data.benefPrenomAr || '').trim()) {
+      data.benefNomAr = [data.benefNomAr, data.benefPrenomAr].filter(Boolean).join(' ').trim();
+    }
     FIELDS.forEach(function (k) {
-      if (typeof data[k] === 'string') el[k].value = data[k];
+      if (el[k] && typeof data[k] === 'string') el[k].value = data[k];
     });
     if (st.relation) relation = st.relation;
     if (st.doc) {
@@ -2890,9 +2890,7 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
   function fileName() {
     var nom = '';
     try {
-      nom = [el.nomFamille, el.prenom].map(function (n) { return n ? n.value : ''; })
-        .join(' ')
-        .trim();
+      nom = (el.nomPrenom ? el.nomPrenom.value : '').trim();
       nom = globalThis.CNOPS.clean(nom)
         .toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
