@@ -2456,9 +2456,11 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
       if (!txt) return;
       var g = grids[key];
       var gridWidth = g.right - g.left;
+      var cellH = g.bottom - g.top;
+      // taille : la plus grande qui tient dans la case (largeur et hauteur), chiffres plus grands
       var maxSize = function (n) {
         var slot = gridWidth / n;
-        return Math.min(fontBase, slot * 0.66, (g.bottom - g.top - 1.2) * 0.86);
+        return Math.min(fontBase * 1.25, slot * 0.78, (cellH - 1.1) * 1.06);
       };
       var n = Math.max(g.cells, txt.length);
       var size = maxSize(n);
@@ -2475,8 +2477,9 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
         });
       }
       var slotW = gridWidth / n;
-      // marge sous les chiffres : ils ne touchent pas le bord bas de la case
-      var baseline = g.bottom - 1.2;
+      // centrage vertical : hauteur visuelle d'un chiffre = 0,72 x la taille
+      var capHeight = size * 0.72;
+      var baseline = g.top + (cellH + capHeight) / 2;
       var stdFont = fontOf(fonts, 'std');
       for (var i = 0; i < txt.length; i++) {
         var ch = txt.charAt(i);
