@@ -353,6 +353,18 @@
   }
   @media (max-width: 560px) {
     .grid { grid-template-columns: 1fr; }
+    /* une ligne par champ : libelle + badge AR sur la meme ligne, saisie en dessous */
+    .benef-grid { grid-template-columns: 1fr; }
+    #f-nom, #f-nomAr, #f-adresse, #f-adresseAr, .benef { grid-column: 1 / -1; }
+    label.lbl {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 5px;
+      font-size: .67rem;
+      letter-spacing: .03em;
+    }
+    .lbl-alt { font-size: .56rem; padding: 1px 4px; }
+    .benef-grid > div, #f-nom, #f-nomAr { width: 100%; }
     .pill { display: none; }
     .btn.primary { flex-basis: 100%; }
     .btn.ghost { flex: 1 1 100%; }
@@ -2564,9 +2576,13 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
       }
     }
 
-    /* --- Beneficiaire des soins : nom du conjoint / de l'enfant --- */
-    var benFr = [clean(d.benefNom), clean(d.benefPrenom)].filter(Boolean).join(' ');
-    var benAr = [clean(d.benefNomAr), clean(d.benefPrenomAr)].filter(Boolean).join(' ');
+    /* --- Beneficiaire des soins : nom du conjoint / de l'enfant, sinon celui de l'assure(e) --- */
+    // Si le lien de parente n'est pas renseigne (ou pas de bloc beneficiaire), le beneficiaire
+    // des soins est l'assure(e) lui-meme : on reporte automatiquement ses nom et prenom.
+    var saisiFr = clean(d.benefNom) || [clean(d.benefNom), clean(d.benefPrenom)].filter(Boolean).join(' ');
+    var saisiAr = clean(d.benefNomAr) || [clean(d.benefNomAr), clean(d.benefPrenomAr)].filter(Boolean).join(' ');
+    var benFr = saisiFr || nomFr;
+    var benAr = saisiAr || nomAr;
     var lb = lines.beneficiaire;
     if (lb && (benFr || benAr)) {
       var bW = lb.rtl.right - lb.ltr.x;
