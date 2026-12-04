@@ -1763,13 +1763,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 309.44,
         "bars": [
           603.58,
-          613.72,
-          619.54,
-          627.35,
-          635.4,
-          641.91,
-          650.84,
-          656.85,
+          611.49,
+          619.39,
+          627.3,
+          635.21,
+          643.11,
+          651.02,
+          658.92,
           666.83
         ],
         "cells": 8
@@ -1779,13 +1779,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 321.66,
         "bars": [
           593.3,
-          603.64,
-          614.23,
-          624.94,
-          635.17,
-          646.06,
-          656.48,
-          666.97,
+          603.82,
+          614.35,
+          624.88,
+          635.4,
+          645.92,
+          656.45,
+          666.98,
           677.5
         ],
         "cells": 8
@@ -1946,13 +1946,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 308.72,
         "bars": [
           592.18,
-          602.88,
-          613.03,
-          622.07,
-          630.72,
-          640.91,
-          651.05,
-          660.83,
+          601.82,
+          611.46,
+          621.11,
+          630.75,
+          640.39,
+          650.04,
+          659.68,
           669.32
         ],
         "cells": 8
@@ -1962,13 +1962,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 320.4,
         "bars": [
           593.47,
-          604.12,
-          614.38,
-          625.16,
-          635.47,
-          646.25,
-          656.69,
-          667.12,
+          603.98,
+          614.49,
+          625.0,
+          635.5,
+          646.01,
+          656.52,
+          667.03,
           677.54
         ],
         "cells": 8
@@ -2129,13 +2129,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 309.26,
         "bars": [
           589.06,
-          601.18,
-          613.44,
-          625.46,
-          635.93,
-          648.08,
-          661.37,
-          673.52,
+          601.06,
+          613.06,
+          625.06,
+          637.06,
+          649.06,
+          661.06,
+          673.06,
           685.06
         ],
         "cells": 8
@@ -2145,13 +2145,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 320.94,
         "bars": [
           593.48,
-          603.77,
-          614.4,
-          625.18,
-          635.09,
-          646.43,
-          656.4,
-          666.97,
+          603.98,
+          614.49,
+          624.99,
+          635.49,
+          645.99,
+          656.5,
+          667.0,
           677.5
         ],
         "cells": 8
@@ -2297,13 +2297,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 315.18,
         "bars": [
           616.71,
-          630.0,
-          642.02,
-          655.3,
-          665.66,
-          677.91,
-          689.29,
-          701.3,
+          628.79,
+          640.87,
+          652.95,
+          665.03,
+          677.1,
+          689.18,
+          701.26,
           713.34
         ],
         "cells": 8
@@ -2313,13 +2313,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 332.84,
         "bars": [
           511.8,
-          523.68,
-          535.53,
-          547.38,
-          559.32,
-          571.21,
-          582.82,
-          594.99,
+          523.67,
+          535.55,
+          547.42,
+          559.29,
+          571.17,
+          583.04,
+          594.92,
           606.79
         ],
         "cells": 8
@@ -2471,13 +2471,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 260.62,
         "bars": [
           630.22,
-          639.61,
-          647.18,
-          657.12,
-          667.56,
-          677.28,
-          687.25,
-          697.14,
+          639.79,
+          649.36,
+          658.93,
+          668.5,
+          678.08,
+          687.65,
+          697.22,
           706.79
         ],
         "cells": 8
@@ -2487,13 +2487,13 @@ globalThis.CNOPS_LAYOUT = {
         "bottom": 282.24,
         "bars": [
           629.4,
-          638.85,
-          648.2,
-          657.47,
-          667.29,
-          676.43,
-          685.91,
-          695.63,
+          638.86,
+          648.32,
+          657.78,
+          667.24,
+          676.69,
+          686.15,
+          695.61,
           705.07
         ],
         "cells": 8
@@ -2870,14 +2870,22 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
       var gridRight = bars ? bars[bars.length - 1] : g.right;
       var gridWidth = gridRight - gridLeft;
       var cellH = g.bottom - g.top;
-      // largeur de la case la plus etroite (les traits releves ne sont pas parfaitement reguliers)
+      // largeur de case retenue : la mediane des ecarts (les traits releves ne sont pas parfaits)
       var caseMin = gridWidth / Math.max(1, cells);
       if (bars) {
-        for (var b = 0; b < cells; b++) caseMin = Math.min(caseMin, bars[b + 1] - bars[b]);
+        var ecarts = [];
+        for (var b = 0; b < cells; b++) ecarts.push(bars[b + 1] - bars[b]);
+        ecarts.sort(function (x, y) { return x - y; });
+        caseMin = ecarts[Math.floor(ecarts.length / 2)];
       }
       var maxSize = function (n) {
         var slot = (n <= cells) ? caseMin : gridWidth / n;
-        return Math.min(fontBase * 1.25, slot * 0.78, (cellH - 1.1) * 1.06);
+        // 1) un chiffre Helvetica-Bold fait 0,556 x la taille : on veut ~18 % de marge de
+        //    chaque cote dans la case  ->  taille max = 0,64 x case / 0,556
+        var parLargeur = slot * 1.15;
+        // 2) hauteur de case : le chiffre occupe ~72 % de sa taille
+        var parHauteur = (cellH - 0.45) * 1.18;
+        return Math.min(fontBase * 1.25, parLargeur, parHauteur);
       };
       var n = Math.max(cells, txt.length);
       var size = maxSize(n);
