@@ -3459,6 +3459,36 @@ globalThis.CNOPS_FONT_AR_BOLD = "AAEAAAASAQAABAAgRFNJRwAAAAEAAAEsAAAACEdERUYspyy
   dlBtn.addEventListener('click', download);
   resetBtn.addEventListener('click', reset);
 
+  /* ---------- masque de saisie des dates (les / s'ajoutent tout seuls) ---------- */
+
+  function formateDate(valeur) {
+    var chiffres = String(valeur || '').replace(/[^0-9]/g, '').slice(0, 8);
+    if (chiffres.length > 4) {
+      return chiffres.slice(0, 2) + '/' + chiffres.slice(2, 4) + '/' + chiffres.slice(4);
+    }
+    if (chiffres.length > 2) {
+      return chiffres.slice(0, 2) + '/' + chiffres.slice(2);
+    }
+    return chiffres;
+  }
+
+  ['dateNaissance', 'benefDateNaissance'].forEach(function (identifiant) {
+    var champ = $(identifiant);
+    if (!champ) return;
+    // on ne formate que si la valeur a change de forme (evite de gener la touche retour)
+    champ.addEventListener('input', function () {
+      var formate = formateDate(champ.value);
+      if (formate !== champ.value) champ.value = formate;
+    });
+    champ.addEventListener('blur', function () {
+      var formate = formateDate(champ.value);
+      if (formate !== champ.value) {
+        champ.value = formate;
+        scheduleUpdate();
+      }
+    });
+  });
+
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(function () { update(); }).observe(previewBox);
   } else {
